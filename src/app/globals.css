@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0a0a;
+  --color-bg-dark: #000000;
+  --color-bg-subtle: #0f0f0f;
+  --color-bg-card: #1a1a1a;
+  --color-bg-element: #262626;
+  --color-accent: #ffad0f;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cccccc;
+  --color-text-tertiary: #b3b3b3;
+  --color-text-muted: #999999;
+  --color-text-dim: #808080;
+  --color-border: #808080;
+
+  --font-nomixa: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-nomixa);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-element);
+  border-radius: 3px;
+}
+
+/* Gallery horizontal scroll */
+.gallery-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.gallery-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hero glow pulse animation */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.24;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.32;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
